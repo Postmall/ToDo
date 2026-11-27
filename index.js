@@ -22,8 +22,8 @@ function loadTasks() {
       if (Array.isArray(parsedTasks)) {
         return parsedTasks;
       }
-    } catch (error) {
-      // Если сохранённые данные повреждены, покажем начальный список.
+    } catch {
+      return items;
     }
   }
 
