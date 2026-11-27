@@ -3,7 +3,7 @@ let items = [
   "Полить цветы",
   "Пройти туториал по Реакту",
   "Сделать фронт для своего проекта",
-  "Прогуляться по улице в солнечный день",
+  "Прогуляться",
   "Помыть посуду",
 ];
 
@@ -94,7 +94,13 @@ items.forEach((item) => {
 formElement.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const item = inputElement.value;
+  const item = inputElement.value.trim();
+
+  if (!item) {
+    inputElement.value = "";
+    return;
+  }
+
   const newItem = createItem(item);
 
   listElement.prepend(newItem);
